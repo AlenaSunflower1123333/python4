@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python: Самостоятельная работа — Квест героя</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #1e1e2f 0%, #2d2d44 100%);
+    color: #e0e0e0;
+    padding: 20px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  .container { max-width: 950px; margin: 0 auto; }
+
+  header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 30px 25px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 15px;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  header h1 { color: #ffd54f; font-size: 2em; margin-bottom: 8px; }
+  header p { color: #aaa; }
+  .progress-bar {
+    height: 14px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    margin-top: 18px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ffd54f, #66bb6a);
+    transition: width 0.4s ease;
+    border-radius: 10px;
+  }
+  .progress-text {
+    text-align: center;
+    margin-top: 8px;
+    font-size: 0.9em;
+    color: #ffd54f;
+  }
+
+  .intro-card {
+    background: rgba(255,213,79,0.08);
+    border: 1px solid rgba(255,213,79,0.3);
+    border-radius: 15px;
+    padding: 22px 25px;
+    margin-bottom: 25px;
+  }
+  .intro-card h2 { color: #ffd54f; margin-bottom: 10px; }
+  .intro-card p { margin-bottom: 10px; }
+  .skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .skill-badge {
+    background: rgba(79,195,247,0.15);
+    border: 1px solid rgba(79,195,247,0.4);
+    color: #4fc3f7;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85em;
+    font-family: 'Consolas', monospace;
+  }
+
+  .stage {
+    background: rgba(255,255,255,0.05);
+    border-radius: 15px;
+    margin-bottom: 22px;
+    border: 1px solid rgba(255,255,255,0.1);
+    overflow: hidden;
+    animation: fadeIn 0.5s ease;
+  }
+  @keyframes fadeIn { from {opacity:0; transform: translateY(10px);} to {opacity:1; transform: translateY(0);} }
+  .stage.solved { border-color: #66bb6a; box-shadow: 0 0 15px rgba(102,187,106,0.2); }
+  .stage-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 22px;
+    background: rgba(0,0,0,0.2);
+    cursor: pointer;
+  }
+  .stage-num {
+    background: #4fc3f7;
+    color: #1e1e2f;
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center; justify-content: center;
+    font-weight: bold;
+    font-size: 1.1em;
+    flex-shrink: 0;
+    transition: background 0.3s;
+  }
+  .stage.solved .stage-num { background: #66bb6a; font-size: 0; }
+  .stage.solved .stage-num::after { content: "✓"; font-size: 1.1em; }
+  .stage-title { flex: 1; }
+  .stage-title h3 { color: #4fc3f7; font-size: 1.2em; }
+  .stage.solved .stage-title h3 { color: #66bb6a; }
+  .stage-title .sub { color: #888; font-size: 0.85em; }
+  .toggle-icon { color: #4fc3f7; font-size: 1.2em; transition: transform 0.3s; }
+  .stage.open .toggle-icon { transform: rotate(180deg); }
+  .stage-body {
+    display: none;
+    padding: 22px;
+  }
+  .stage.open .stage-body { display: block; }
+
+  .explain {
+    background: rgba(79,195,247,0.08);
+    border-left: 4px solid #4fc3f7;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 15px;
+  }
+  .explain h4 { color: #4fc3f7; margin-bottom: 6px; font-size: 1em; }
+  .explain p { margin-bottom: 8px; font-size: 0.95em; }
+  .explain p:last-child { margin-bottom: 0; }
+  .explain ul { margin-left: 20px; margin-bottom: 8px; }
+  .explain li
