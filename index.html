@@ -127,4 +127,469 @@
   .explain p { margin-bottom: 8px; font-size: 0.95em; }
   .explain p:last-child { margin-bottom: 0; }
   .explain ul { margin-left: 20px; margin-bottom: 8px; }
-  .explain li
+  .explain li { margin-bottom: 4px; font-size: 0.95em; }
+
+  .criteria {
+    background: rgba(102,187,106,0.08);
+    border-left: 4px solid #66bb6a;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 15px;
+  }
+  .criteria h4 { color: #81c784; margin-bottom: 6px; font-size: 1em; }
+  .criteria ul { margin-left: 20px; }
+  .criteria li { margin-bottom: 4px; font-size: 0.93em; }
+
+  code.inline, .explain code, .criteria code, p code, li code {
+    background: #1a1a2e;
+    color: #ffd54f;
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.9em;
+  }
+
+  textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 2px solid rgba(255,255,255,0.15);
+    background: #1a1a2e;
+    color: #e0e0e0;
+    font-family: 'Consolas', monospace;
+    font-size: 0.92em;
+    margin-bottom: 10px;
+    min-height: 120px;
+    resize: vertical;
+  }
+  textarea:focus { outline: none; border-color: #4fc3f7; }
+
+  button {
+    background: linear-gradient(135deg, #4fc3f7, #29b6f6);
+    color: #1e1e2f;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    font-family: inherit;
+  }
+  button:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(79,195,247,0.4); }
+  button:active { transform: translateY(0); }
+  button:disabled { background: #555; cursor: not-allowed; transform: none; box-shadow: none; }
+
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .hint-btn {
+    background: transparent;
+    border: 1px dashed rgba(255,213,79,0.5);
+    color: #ffd54f;
+    padding: 8px 16px;
+    font-size: 0.88em;
+  }
+  .hint-btn:hover { background: rgba(255,213,79,0.1); box-shadow: none; transform: none; }
+  .hint {
+    font-size: 0.88em;
+    color: #ffd54f;
+    margin-top: 10px;
+    display: none;
+    background: rgba(255,213,79,0.06);
+    border-radius: 8px;
+    padding: 10px 14px;
+  }
+  .hint.show { display: block; }
+
+  .feedback {
+    margin-top: 12px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-weight: bold;
+    display: none;
+    font-size: 0.95em;
+  }
+  .feedback.correct {
+    display: block;
+    background: rgba(102,187,106,0.2);
+    border: 1px solid #66bb6a;
+    color: #81c784;
+  }
+  .feedback.wrong {
+    display: block;
+    background: rgba(239,83,80,0.2);
+    border: 1px solid #ef5350;
+    color: #ef9a9a;
+  }
+
+  .finish-card {
+    text-align: center;
+    background: linear-gradient(135deg, rgba(255,213,79,0.12), rgba(102,187,106,0.15));
+    border-radius: 15px;
+    padding: 35px 25px;
+    border: 1px solid rgba(102,187,106,0.3);
+    display: none;
+  }
+  .finish-card.show { display: block; animation: fadeIn 0.6s ease; }
+  .finish-card h2 { color: #66bb6a; margin-bottom: 10px; }
+  .big-emoji { font-size: 4em; margin: 10px 0; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <h1>🎯 Самостоятельная работа: «Квест героя»</h1>
+    <p>Примени всё, что прошёл: создай свою консольную игру за 5 этапов!</p>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-text" id="progressText">Этапов выполнено: 0 / 5</div>
+  </header>
+
+  <!-- ВВЕДЕНИЕ -->
+  <section class="intro-card">
+    <h2>📋 Задание</h2>
+    <p>Ты создаёшь игру <b>«Квест героя»</b>. Герой входит в подземелье, отдыхает у лесного дуба, собирает монеты и получает звание. Игра работает в консоли — игрок вводит ответы и видит результат.</p>
+    <p>Работа состоит из <b>5 этапов</b>. Каждый этап — кусочек игры. Пиши код <b>в одной программе</b> в PyCharm (этапы идут последовательно, каждый следующий продолжает предыдущий). В поле на сайте вставляй код этапа для самопроверки.</p>
+    <p><b>Оценивание:</b> 1 этап = 1 балл. 5/5 — «отлично».</p>
+    <div class="skills">
+      <span class="skill-badge">print</span>
+      <span class="skill-badge">переменные</span>
+      <span class="skill-badge">input</span>
+      <span class="skill-badge">int</span>
+      <span class="skill-badge">if / else</span>
+      <span class="skill-badge">while</span>
+      <span class="skill-badge">break</span>
+    </div>
+  </section>
+
+  <!-- ============ ЭТАП 1 ============ -->
+  <section class="stage" data-stage="s1">
+    <div class="stage-header" onclick="toggleStage(this)">
+      <span class="stage-num">1</span>
+      <div class="stage-title">
+        <h3>Этап 1 — Приветствие и знакомство</h3>
+        <div class="sub">print · переменные · input</div>
+      </div>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="stage-body">
+      <div class="explain">
+        <h4>💡 Что нужно сделать</h4>
+        <p>Игра начинается с приветствия. Выведи заголовок <code>=== КВЕСТ ГЕРОЯ ===</code>, затем спроси имя игрока через <code>input</code>, сохрани ответ в переменную <code>name</code> и поздоровайся: <code>Привет, ИМЯ! Ты входишь в подземелье.</code></p>
+        <p>Используй склейку строк через <code>+</code>, не забывай про пробелы внутри кавычек.</p>
+      </div>
+      <div class="criteria">
+        <h4>✅ Критерии проверки</h4>
+        <ul>
+          <li>Есть <code>print</code> с заголовком игры.</li>
+          <li>Используется <code>input()</code> для имени, результат сохранён в переменную <code>name</code>.</li>
+          <li>Есть <code>print</code>, который выводит приветствие с переменной <code>name</code>.</li>
+        </ul>
+      </div>
+      <textarea placeholder="Пиши код этапа 1 сюда..."></textarea>
+      <div class="btn-row">
+        <button class="hint-btn" onclick="showHint(this)">💡 Подсказка</button>
+        <button class="check-btn">Проверить этап</button>
+      </div>
+      <div class="hint">Нужны три строки: <code>print</code> с заголовком, <code>name = input(...)</code> и <code>print</code> со склейкой <code>"Привет, " + name + "!"</code>. Не забудь пробелы внутри кавычек!</div>
+      <div class="feedback"></div>
+    </div>
+  </section>
+
+  <!-- ============ ЭТАП 2 ============ -->
+  <section class="stage" data-stage="s2">
+    <div class="stage-header" onclick="toggleStage(this)">
+      <span class="stage-num">2</span>
+      <div class="stage-title">
+        <h3>Этап 2 — Здоровье и выбор пути</h3>
+        <div class="sub">переменные · if / else</div>
+      </div>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="stage-body">
+      <div class="explain">
+        <h4>💡 Что нужно сделать</h4>
+        <p>У героя есть <code>hp = 100</code> и <code>gold = 0</code>. Выведи их на экран. Затем спроси, куда идти: <code>л</code> (лес) или <code>п</code> (пещера).</p>
+        <ul>
+          <li>Если игрок ввёл <code>л</code> — выведи <code>Ты нашёл 10 золота!</code> и увеличь <code>gold</code> на 10.</li>
+          <li>Иначе — выведи <code>В пещере темно, но безопасно.</code></li>
+        </ul>
+        <p>Используй <code>if</code> и <code>else</code>.</p>
+      </div>
+      <div class="criteria">
+        <h4>✅ Критерии проверки</h4>
+        <ul>
+          <li>Есть переменные <code>hp = 100</code> и <code>gold = 0</code>.</li>
+          <li>Есть <code>input</code> для выбора пути.</li>
+          <li>Используется <code>if ... == "л": ... else: ...</code>.</li>
+          <li>При выборе «л» золото увеличивается (<code>gold += 10</code> или <code>gold = gold + 10</code>).</li>
+        </ul>
+      </div>
+      <textarea placeholder="Пиши код этапа 2 сюда..."></textarea>
+      <div class="btn-row">
+        <button class="hint-btn" onclick="showHint(this)">💡 Подсказка</button>
+        <button class="check-btn">Проверить этап</button>
+      </div>
+      <div class="hint">Сначала создай <code>hp</code> и <code>gold</code>. Потом <code>path = input(...)</code>. Затем <code>if path == "л":</code> — вывод и <code>gold += 10</code>, а в <code>else:</code> — другой вывод. Отступы внутри if/else обязательны!</div>
+      <div class="feedback"></div>
+    </div>
+  </section>
+
+  <!-- ============ ЭТАП 3 ============ -->
+  <section class="stage" data-stage="s3">
+    <div class="stage-header" onclick="toggleStage(this)">
+      <span class="stage-num">3</span>
+      <div class="stage-title">
+        <h3>Этап 3 — Привал у лесного дуба</h3>
+        <div class="sub">while · if / else · break</div>
+      </div>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="stage-body">
+      <div class="explain">
+        <h4>💡 Что нужно сделать</h4>
+        <p>Герой находит старый лесной дуб и решает отдохнуть. Пока здоровье героя меньше 100, спрашивай у игрока: <code>Отдохнуть у дуба? (да/нет)</code>.</p>
+        <ul>
+          <li>Если <code>да</code> — выведи <code>Ты отдохнул у дуба и набрался сил!</code> и восстанови <code>hp</code> до 100.</li>
+          <li>Если <code>нет</code> — выведи <code>Ты решил не задерживаться и пошёл дальше.</code> и прерви цикл через <code>break</code>.</li>
+        </ul>
+        <p>После цикла выведи итоговое здоровье: <code>Твоё здоровье: ...</code>.</p>
+      </div>
+      <div class="criteria">
+        <h4>✅ Критерии проверки</h4>
+        <ul>
+          <li>Есть цикл <code>while hp &lt; 100:</code>.</li>
+          <li>Внутри — <code>input</code> с вопросом об отдыхе.</li>
+          <li>Есть <code>if</code> на «да» (восстановление <code>hp</code>) и <code>else</code> с <code>break</code>.</li>
+          <li>После цикла — <code>print</code> с итоговым здоровьем.</li>
+        </ul>
+      </div>
+      <textarea placeholder="Пиши код этапа 3 сюда..."></textarea>
+      <div class="btn-row">
+        <button class="hint-btn" onclick="showHint(this)">💡 Подсказка</button>
+        <button class="check-btn">Проверить этап</button>
+      </div>
+      <div class="hint">Цикл <code>while hp &lt; 100:</code>. Внутри: <code>input</code>, <code>if answer == "да":</code> → <code>hp = 100</code>, <code>else:</code> → <code>break</code>. После цикла — <code>print("Твоё здоровье:", hp)</code>. Внимательно с отступами!</div>
+      <div class="feedback"></div>
+    </div>
+  </section>
+
+  <!-- ============ ЭТАП 4 ============ -->
+  <section class="stage" data-stage="s4">
+    <div class="stage-header" onclick="toggleStage(this)">
+      <span class="stage-num">4</span>
+      <div class="stage-title">
+        <h3>Этап 4 — Сбор монет</h3>
+        <div class="sub">while · счётчик</div>
+      </div>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="stage-body">
+      <div class="explain">
+        <h4>💡 Что нужно сделать</h4>
+        <p>После привала герой находит сундук с монетами. Используй цикл <code>while</code> со счётчиком, чтобы собрать ровно 3 монеты.</p>
+        <ul>
+          <li>Заведи счётчик <code>coins = 0</code>.</li>
+          <li>Пока <code>coins &lt; 3</code> — увеличивай <code>gold</code> на 5, увеличивай <code>coins</code> на 1 и выводи <code>Монета найдена! Золото: ...</code>.</li>
+          <li>После цикла выведи итог: <code>Итого золота: ...</code>.</li>
+        </ul>
+      </div>
+      <div class="criteria">
+        <h4>✅ Критерии проверки</h4>
+        <ul>
+          <li>Есть счётчик <code>coins = 0</code>.</li>
+          <li>Есть цикл <code>while coins &lt; 3:</code>.</li>
+          <li>Внутри цикла <code>gold += 5</code> (или <code>gold = gold + 5</code>) и <code>coins += 1</code>.</li>
+          <li>Внутри цикла есть <code>print</code> с текущим <code>gold</code>.</li>
+          <li>После цикла — <code>print</code> с итоговым золотом.</li>
+        </ul>
+      </div>
+      <textarea placeholder="Пиши код этапа 4 сюда..."></textarea>
+      <div class="btn-row">
+        <button class="hint-btn" onclick="showHint(this)">💡 Подсказка</button>
+        <button class="check-btn">Проверить этап</button>
+      </div>
+      <div class="hint">Сначала <code>coins = 0</code>. Потом <code>while coins &lt; 3:</code>. Внутри: <code>gold += 5</code>, <code>coins += 1</code> и <code>print(...)</code>. После цикла (без отступа!) — <code>print("Итого золота:", gold)</code>.</div>
+      <div class="feedback"></div>
+    </div>
+  </section>
+
+  <!-- ============ ЭТАП 5 ============ -->
+  <section class="stage" data-stage="s5">
+    <div class="stage-header" onclick="toggleStage(this)">
+      <span class="stage-num">5</span>
+      <div class="stage-title">
+        <h3>Этап 5 — Финал: итоги и звание</h3>
+        <div class="sub">всё вместе · if / elif / else</div>
+      </div>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="stage-body">
+      <div class="explain">
+        <h4>💡 Что нужно сделать</h4>
+        <p>Заверши игру: выведи итоговые <code>hp</code> и <code>gold</code>. Затем присвой герою звание в зависимости от золота:</p>
+        <ul>
+          <li><code>gold &gt;= 20</code> — <code>Звание: Легенда подземелья</code></li>
+          <li><code>gold &gt;= 10</code> — <code>Звание: Опытный герой</code></li>
+          <li>иначе — <code>Звание: Новичок</code></li>
+        </ul>
+        <p>Используй <code>if / elif / else</code>. В конце выведи благодарность за игру.</p>
+      </div>
+      <div class="criteria">
+        <h4>✅ Критерии проверки</h4>
+        <ul>
+          <li>Есть <code>print</code> с итогами <code>hp</code> и <code>gold</code>.</li>
+          <li>Используется <code>if gold &gt;= 20:</code>, <code>elif gold &gt;= 10:</code>, <code>else:</code>.</li>
+          <li>В каждой ветке — <code>print</code> со своим званием.</li>
+          <li>Есть финальный <code>print</code> с благодарностью за игру.</li>
+        </ul>
+      </div>
+      <textarea placeholder="Пиши код этапа 5 сюда..."></textarea>
+      <div class="btn-row">
+        <button class="hint-btn" onclick="showHint(this)">💡 Подсказка</button>
+        <button class="check-btn">Проверить этап</button>
+      </div>
+      <div class="hint">Порядок важен: сначала <code>if gold &gt;= 20:</code> (самое большое число), потом <code>elif gold &gt;= 10:</code>, потом <code>else:</code>. В каждой ветке — свой <code>print</code>. Отступы обязательны.</div>
+      <div class="feedback"></div>
+    </div>
+  </section>
+
+  <!-- ФИНАЛ -->
+  <section class="finish-card" id="finishCard">
+    <h2>🏆 Поздравляем! Самостоятельная работа выполнена!</h2>
+    <div class="big-emoji">🎉</div>
+    <p>Ты создал полноценную консольную игру «Квест героя», используя <b>все</b> команды, которые мы прошли: <code>print</code>, переменные, <code>input</code>, <code>if</code>, <code>while</code> и <code>break</code>.</p>
+    <p style="margin-top:15px; color:#ffd54f;"><b>Что дальше?</b> Попробуй улучшить игру: добавь <code>int(input(...))</code> для выбора, сделай несколько мест для привала, добавь уровни сложности. Это уже твой собственный проект!</p>
+  </section>
+
+</div>
+
+<script>
+  const stages = document.querySelectorAll('.stage');
+  const total = stages.length;
+  const solved = new Set();
+
+  function toggleStage(header) {
+    const stage = header.closest('.stage');
+    stage.classList.toggle('open');
+  }
+  if (stages[0]) stages[0].classList.add('open');
+
+  function showHint(btn) {
+    const stage = btn.closest('.stage');
+    const hint = stage.querySelector('.hint');
+    hint.classList.toggle('show');
+  }
+
+  function updateProgress() {
+    const n = solved.size;
+    const pct = total ? (n / total) * 100 : 0;
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressText').textContent = `Этапов выполнено: ${n} / ${total}`;
+    if (n === total) {
+      const f = document.getElementById('finishCard');
+      f.classList.add('show');
+      f.scrollIntoView({behavior:'smooth'});
+    }
+  }
+
+  function markSolved(stageEl) {
+    stageEl.classList.add('solved');
+    solved.add(stageEl.dataset.stage);
+    updateProgress();
+  }
+
+  function normalize(s) {
+    return s
+      .replace(/\r/g, '')
+      .replace(/[ \t]+/g, ' ')
+      .replace(/ ?\n ?/g, '\n')
+      .replace(/\n+/g, '\n')
+      .trim()
+      .toLowerCase();
+  }
+
+  document.querySelectorAll('.check-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const stage = btn.closest('.stage');
+      if (stage.classList.contains('solved')) return;
+
+      const textarea = stage.querySelector('textarea');
+      const feedback = stage.querySelector('.feedback');
+      const ans = normalize(textarea.value);
+
+      if (!ans) {
+        feedback.className = 'feedback wrong';
+        feedback.textContent = 'Сначала напиши код в поле!';
+        return;
+      }
+
+      const rules = getRulesForStage(stage.dataset.stage);
+      const missing = rules.filter(r => !r.test(ans));
+      const ok = missing.length === 0;
+
+      if (ok) {
+        feedback.className = 'feedback correct';
+        feedback.textContent = '✅ Этап выполнен верно! Отлично!';
+        markSolved(stage);
+        const next = stage.nextElementSibling;
+        if (next && next.classList.contains('stage')) {
+          setTimeout(() => {
+            next.classList.add('open');
+            next.scrollIntoView({behavior:'smooth', block:'start'});
+          }, 600);
+        }
+      } else {
+        feedback.className = 'feedback wrong';
+        feedback.textContent = '❌ Пока не всё. Проверь, что ты использовал все нужные команды (см. критерии). Открой подсказку, если нужно.';
+      }
+    });
+  });
+
+  function getRulesForStage(id) {
+    const R = {
+      s1: [
+        /print\s*\(/,
+        /name\s*=\s*input\s*\(/,
+        /print\s*\([^)]*name[^)]*\)/
+      ],
+      s2: [
+        /hp\s*=\s*100/,
+        /gold\s*=\s*0/,
+        /input\s*\(/,
+        /if\s+\w+\s*==\s*["']л["']\s*:/,
+        /else\s*:/,
+        /gold\s*(\+=|\=\s*gold\s*\+\s*)10/
+      ],
+      // Этап 3 (привал у дуба): while hp < 100, input, if == "да", hp = 100, else, break, print
+      s3: [
+        /while\s+hp\s*<\s*100\s*:/,
+        /input\s*\(/,
+        /if\s+\w+\s*==\s*["']да["']\s*:/,
+        /hp\s*=\s*100/,
+        /else\s*:/,
+        /break/,
+        /print\s*\(/
+      ],
+      // Этап 4 (сбор монет): coins = 0, while coins < 3, gold += 5, coins += 1, print
+      s4: [
+        /coins\s*=\s*0/,
+        /while\s+coins\s*<\s*3\s*:/,
+        /gold\s*(\+=|\=\s*gold\s*\+\s*)5/,
+        /coins\s*(\+=|\=\s*coins\s*\+\s*)1/,
+        /print\s*\(/
+      ],
+      // Этап 5: print итоги, if gold >= 20, elif gold >= 10, else
+      s5: [
+        /print\s*\(/,
+        /if\s+gold\s*>=\s*20\s*:/,
+        /elif\s+gold\s*>=\s*10\s*:/,
+        /else\s*:/
+      ]
+    };
+    return R[id] || [/.*/];
+  }
+
+  updateProgress();
+</script>
+</body>
+</html>
